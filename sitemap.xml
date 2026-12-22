@@ -14,4 +14,7 @@ layout: null
   <url>
     <loc>{{ '/asteroseismology/' | absolute_url }}</loc>
   </url>
+  <url>
+    <loc>{{ '/star-colours/' | absolute_url }}</loc>
+  </url>
 </urlset>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What colour are the stars? · Enzo Peres Afonso</title>
+<meta name="description" content="Slide along the main sequence and see the colours of real stars, from Harre and Heller's 'Digital color codes of stars'.">
+<link rel="canonical" href="https://enzoperesafonso.github.io/star-colours/">
+<meta property="og:title" content="What colour are the stars?">
+<meta property="og:description" content="Slide along the main sequence and see the colours of real stars.">
+<meta property="og:image" content="https://enzoperesafonso.github.io/assets/images/projects/star-colours.jpg">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back" href="/projects.html#star-colours">← Enzo Peres Afonso</a>
+
+<main>
+  <section class="toy" aria-label="Star colour explorer">
+    <div class="stage">
+      <canvas id="star" role="img" aria-label="A star in its computed colour"></canvas>
+      <div class="split-labels" id="split-labels" hidden><span>Paper’s model</span><span>Blackbody</span></div>
+    </div>
+
+    <div class="info">
+      <h1>What colour are the stars?</h1>
+      <p class="lead">Slide from the coolest dwarfs to the hottest stars.</p>
+      <p class="type"><span id="type"></span> <span class="muted" id="temp"></span></p>
+      <button class="hex" id="hex" type="button" title="Copy this colour code"><i id="swatch"></i><span id="hexval"></span><small id="copied" aria-live="polite">copy</small></button>
+      <p id="blurb" class="blurb"></p>
+      <svg id="chart" viewBox="0 0 300 104" role="img" aria-labelledby="chart-cap">
+        <defs><linearGradient id="rainbow">
+          <stop offset="0" stop-color="#7a3cff"/><stop offset=".2" stop-color="#3f6bff"/><stop offset=".33" stop-color="#28c8d8"/><stop offset=".45" stop-color="#48d860"/><stop offset=".55" stop-color="#f0e050"/><stop offset=".67" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e03030"/>
+        </linearGradient><clipPath id="under"><path id="area"/></clipPath></defs>
+        <rect id="band" y="4" height="80" fill="url(#rainbow)" clip-path="url(#under)" opacity=".75"/>
+        <path id="curve" fill="none" stroke="#d8dce3" stroke-width="1.5"/>
+        <path d="M0 84.5H300" stroke="rgba(255,255,255,.2)"/>
+        <g fill="#9199a8" font-size="9"><text x="0" y="98">ultraviolet</text><text id="vis" y="98" text-anchor="middle">visible</text><text x="300" y="98" text-anchor="end">infrared</text></g>
+      </svg>
+      <p id="chart-cap" class="cap"></p>
+      <div class="switches">
+        <label><input type="checkbox" id="compare"> Compare with a blackbody</label>
+        <label><input type="checkbox" id="screen"> Adjust for screens <a href="#screens" aria-label="What does adjust for screens mean?">?</a></label>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="track" id="track"><input type="range" id="slider" min="0" max="23" step="1" value="11" aria-label="Spectral type, coolest to hottest"></div>
+      <div class="letters" id="letters" aria-hidden="true"></div>
+      <div class="presets" id="presets"><span class="muted">Closest match to:</span></div>
+    </div>
+  </section>
+
+  <article>
+    <h2>The paper behind it</h2>
+    <p>The colours come from <a href="https://arxiv.org/abs/2101.06254">Digital color codes of stars</a> by Jan-Vincent Harre and René Heller (2021), one of my favourite papers. It asks a question almost everyone has had: if you could look at a star up close, what colour would it be? Then it answers with colour codes you can actually use.</p>
+
+    <h2>How they did it</h2>
+    <ol>
+      <li><strong>Start with a realistic spectrum.</strong> They used detailed models of starlight, PHOENIX for cooler stars and TLUSTY for hotter ones, which include the light absorbed by atoms and molecules in the star's atmosphere.</li>
+      <li><strong>Look at it with human eyes.</strong> Each spectrum is weighted by how strongly our colour vision responds at every wavelength.</li>
+      <li><strong>Turn that into red, green and blue.</strong> The result is a code for each kind of star.</li>
+    </ol>
+
+    <h2>What they found</h2>
+    <ul>
+      <li><strong>Red dwarfs aren't red.</strong> They come out orange.</li>
+      <li><strong>Nothing on the main sequence is yellow, green, cyan or purple.</strong> It runs from orange, through white, to blue.</li>
+      <li><strong>Stars aren't perfect blackbodies.</strong> The usual shortcut makes the coolest stars too red and the hot ones not blue enough. Tick “Compare with a blackbody” to see it.</li>
+    </ul>
+
+    <h2>So why no green stars?</h2>
+    <p>The Sun's blackbody curve peaks close to green, but it also gives off plenty of red and blue. Our eyes blend all of it into something near white. Make a star cooler and red wins; make it hotter and blue wins. Green never gets to be on its own.</p>
+
+    <h2 id="screens">What “Adjust for screens” does</h2>
+    <p>The paper lists <em>linear</em> values, which are proportional to the amount of light. Screens expect values that have been brightened by a standard curve first, called gamma. Used directly, as they are by default here, the codes look more saturated than the light itself would. The switch applies that curve, so the colours turn paler and probably closer to what you'd see. This step is my addition, not the paper's.</p>
+
+    <h2>Why it matters to me</h2>
+    <p>Planets are measured against their stars, so exoplanet work starts with starlight. There are two nice connections to my own work, too: Heller co-wrote Transit Least Squares with Michael Hippke, one of the planet-search methods I tested in my Honours thesis, and the PHOENIX library was led by Tim-Oliver Husser, who I work with on pyobs.</p>
+
+    <h2>Small print</h2>
+    <p class="muted">Star colours are 24 main-sequence entries from the paper and apply to the centre of the disc. The surface texture, darkened edge and glow are for looks, and every star is drawn the same size. The curve and the blackbody colours are my own calculations. Named stars are matched to the nearest entry, so they're approximate.</p>
+    <p><a href="/projects.html">More projects</a></p>
+  </article>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -14,9 +14,8 @@
 
 title: Enzo Peres Afonso
 description: >-
-  Astronomy MSc student at the University of Cape Town, building robotic
-  telescope software and instruments, and tactile models of real telescope
-  data.
+  Astronomer at the University of Cape Town and SAAO studying exoplanets, and
+  building control systems, drivers and hardware for robotic telescopes.
 url: https://enzoperesafonso.github.io
 baseurl: ""
 lang: en
@@ -24,7 +23,7 @@ lang: en
 author:
   name: Enzo Peres Afonso
   # Shown under your name in the sidebar.
-  position: MSc student in Astronomy
+  position: Incoming MSc student in Astronomy
   affiliation: "University of Cape Town · South African Astronomical Observatory"  # shown under your position; blank to hide
   email: enzo.p.afonso@gmail.com
   cv: ""          # path to your CV PDF; blank hides the CV link in the sidebar (file is /assets/pdfs/CV.pdf)

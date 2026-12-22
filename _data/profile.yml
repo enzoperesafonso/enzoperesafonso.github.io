@@ -5,30 +5,46 @@ greeting: Hello!
 # First paragraph on the homepage. It is followed by your featured projects
 # (featured: true in projects.yml) as a short bullet list.
 intro: |
-  I'm interested in exoplanets and the stars they orbit: how we find planets
-  around other stars, what transits and stellar oscillations
-  (asteroseismology) can tell us about those systems, and the time-domain
-  observations that make it all possible. What excites me most is the whole
-  chain from sky to science: the telescopes that catch the light, the software
-  that points them, and what the data turns out to say. Since 2024 I've helped revive ROTSE-IIIc, a robotic
-  telescope in Namibia that sat dormant for nearly a decade; I designed its new
-  control system, and it has been observing again since 2025. I also contribute
-  to [pyobs](https://www.pyobs.org) and build tools for SAAO's Intelligent
-  Observatory. Some of what I've worked on:
+  I study exoplanets, and I build the telescope systems that help us observe
+  them. My research interests are transits, the stars planets orbit, and
+  time-domain astronomy. For my Honours thesis I tested how well different
+  search algorithms recover transiting planets in KELT survey data.
+
+  On the instrumentation side, I designed the new control system for
+  ROTSE-IIIc, a 0.45 m robotic telescope in Namibia that has been observing
+  again since 2025 after nearly a decade dormant. I write hardware drivers,
+  design electronics and 3D-printed parts, and contribute to
+  [pyobs](https://www.pyobs.org) and SAAO's Intelligent Observatory.
+  Selected work:
 
 # Shown after the project list.
 outro: |
-  I also build side projects, like a [star map maker](https://enzoperesafonso.github.io/overhead/),
-  and make [tactile models](/models.html) so blind and visually impaired people
-  can explore real telescope data by touch. Next, I want to work on
-  exoplanet and time-domain science: robotic telescopes, transits and
-  transients, and machine learning for astronomical data.
+  **Instrumentation skills:** observatory control (pyobs, asyncio) · camera,
+  mount, focuser and roof drivers · embedded systems (ESP32, Raspberry Pi) ·
+  PCB design (KiCad) · CAD and 3D printing (Fusion 360)
+
+  Next, I'd like to use robotic telescopes to follow up transiting planets.
+
+  **Just for fun:** [What colour are the stars?](/star-colours/) Slide from
+  the coolest stars to the hottest and see for yourself.
+
+# Education list on the homepage, newest first. Delete all items to hide it.
+education:
+  - degree: MSc in Astronomy
+    place: University of Cape Town and SAAO
+    years: from 2027
+  - degree: Honours in astronomy
+    place: National Astrophysics and Space Science Programme (NASSP)
+    years: "2026"
+  - degree: BSc in Astrophysics & Physics
+    place: University of Cape Town
+    years: 2022 – 2025
 
 # Your current degree. This sentence stays hidden until `institution` is
 # filled in, then reads: "I'm currently doing a <degree> at <institution>,
 # supervised by <supervisors>. <thesis>"
 current:
   degree: "an MSc in Astronomy"          # e.g. an MSc in Astrophysics & Space Science
-  institution: "the University of Cape Town"     # e.g. the University of Cape Town
+  institution: ""     # e.g. the University of Cape Town
   supervisors: ""     # e.g. Dr A. Surname and Prof. B. Surname
   thesis: ""          # e.g. My thesis is about ...

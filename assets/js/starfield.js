@@ -51,7 +51,7 @@
     const telescopeSources = [
         'jwst.png', 'hubble.png', 'voyager.png',
         'chandra.png', 'swift.png', 'plato.png',
-        'tess.webp', 'gaia.png'
+        'tess.webp', 'gaia.png', 'roman.png'
     ];
     const telescopeImages = telescopeSources.map(src => {
         const img = new Image();

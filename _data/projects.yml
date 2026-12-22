@@ -19,6 +19,9 @@
 #   page        path to a longer write-up page (the title links to it)
 
 categories:
+  - id: research
+    title: Exoplanet research
+    description: Finding planets around other stars, and understanding the stars they orbit.
   - id: instrumentation
     title: Telescopes & instrumentation
     description: Control software, drivers and hardware for robotic telescopes.
@@ -33,26 +36,55 @@ categories:
     description: Turning astronomical data into things people can touch.
 
 items:
+  - id: kelt-transits
+    title: Transit recovery in the KELT survey
+    category: research
+    years: 2026
+    org: NASSP Honours thesis
+    featured: true
+    short: testing how well three search algorithms find transiting planets
+    summary: >-
+      I injected synthetic transits into KELT light curves and compared how
+      well BLS, TLS and the GPU-accelerated Cetra recover them, and how long
+      each takes, for periods of 0.1–15 days.
+    tags: [Python, Transits, BLS, TLS, GPU computing, HPC]
+
   - id: rotse-ocs
     title: ROTSE-IIIc observatory control system
     category: instrumentation
     years: 2024 – present
     org: SAAO
     featured: true
-    short: rebuilding the control software of a 20-year-old robotic telescope in Namibia
+    short: new control software for a 20-year-old robotic telescope
     summary: >-
-      Bringing a 20-year-old robotic telescope in Namibia back online. I
-      designed a new observatory control system on the pyobs framework to
-      replace the defunct legacy C software, with asynchronous interfaces
-      that let the original hardware and modern components work together.
-    tags: [Python, pyobs, asyncio, Robotic telescopes]
+      I designed the control system that brought this 0.45 m telescope back
+      online, replacing its defunct C software with pyobs. I wrote async
+      drivers for the mount, focuser, camera and roof, covering coordinate
+      conversion, motion sequencing and safety logic. In its first tests it
+      reached G ≈ 18 in 15 minutes and detected the 59 s signal of the white
+      dwarf pulsar AR Sco.
+    tags: [Python, pyobs, asyncio, Hardware drivers, Robotic telescopes]
     image: /assets/images/projects/rotse-logo.png
     image_alt: ROTSE Namibia logo
     image_logo: true
     links:
       - label: pyobs
         url: https://www.pyobs.org
+      - label: Poster (AstroRob 2025)
+        url: /assets/pdfs/astrorob2025-poster.pdf
 
+  - id: andor-driver
+    title: Andor sCMOS camera driver
+    category: instrumentation
+    years: 2024 – present
+    org: pyobs · Göttingen
+    featured: true
+    short: a C/Python driver for low-latency telescope imaging
+    summary: >-
+      A C/Python wrapper that lets pyobs run Andor sCMOS cameras with low
+      latency. It drove the Zyla 5.5 camera used for ROTSE-IIIc's first
+      images after its revival.
+    tags: [C, Python, pyobs, sCMOS]
 
   - id: weather-station
     title: Open weather station & all-sky camera
@@ -85,6 +117,27 @@ items:
     image: /assets/projects/dome-meteo/thumb.png
     image_alt: Render of the sensor node's printed housing, with the SAAO IO logo on its vented lid and the sensor pod beside it
     image_logo: true
+
+  - id: cloud-detection
+    title: All-sky cloud detection
+    category: automation
+    years: 2024 – present
+    org: SAAO Intelligent Observatory
+    summary: >-
+      A machine learning pipeline that detects cloud in all-sky camera images
+      in real time.
+    tags: [Python, Machine learning, Computer vision]
+
+  - id: lesedi-automation
+    title: Lesedi calibration scheduling
+    category: automation
+    years: 2024 – present
+    org: SAAO Intelligent Observatory
+    summary: >-
+      Automated scheduling of daily flat fields and spectrophotometric targets
+      for SAAO's 1 m Lesedi telescope, so operators have less to do by hand
+      before observing starts.
+    tags: [Python, Telescope automation, Calibration]
 
   - id: saltshaker
     title: SALTshaker
@@ -120,6 +173,24 @@ items:
       - label: Source
         url: https://github.com/enzoperesafonso/charm-fits-viewer
 
+  - id: star-colours
+    title: What colour are the stars?
+    category: fun
+    years: 2026
+    page: /star-colours/
+    summary: >-
+      An interactive guide to the colours stars would have to the human eye,
+      based on one of my favourite papers, [Digital color codes of
+      stars](https://arxiv.org/abs/2101.06254) by Harre and Heller. Slide from
+      orange "red dwarfs" to blue O stars, compare each with a blackbody, and
+      copy the colour codes.
+    tags: [JavaScript, WebGL, Stellar spectra, Colour science]
+    image: /assets/images/projects/star-colours.jpg
+    image_alt: A near-white Sun-like star above a strip of star colours running from orange to blue
+    links:
+      - label: Try it
+        url: /star-colours/
+
   - id: astropanel
     title: "AstroPanel: live astronomy on an LED panel"
     category: fun
@@ -143,8 +214,7 @@ items:
     title: "Fornax A: a merger simulation"
     category: fun
     years: 2026
-    featured: true
-    short: an excuse to learn C, by crashing two galaxies together
+    short: crashing two galaxies together (an excuse to learn C)
     page: /projects/fornax.html
     summary: >-
       I wanted to learn C, so I wrote a Barnes–Hut N-body code from scratch and
@@ -163,8 +233,7 @@ items:
     title: "Overhead: print the sky from any moment"
     category: fun
     years: 2026
-    featured: true
-    short: "a free star map maker: posters, planispheres and sky charts as print-ready PDFs"
+    short: print-ready star maps, planispheres and sky charts
     summary: >-
       A free, open-source star map maker. Give it a date, time and place and it
       draws the sky that was overhead, then exports a print-ready vector PDF:
@@ -188,7 +257,7 @@ items:
     category: accessibility
     years: 2025 – present
     featured: true
-    short: turning telescope images into 3D-printable tactile models
+    short: 3D-printable tactile models of telescope images for blind and visually impaired people
     summary: >-
       Open-source software that turns astronomical FITS images into
       3D-printable tactile models, so blind and visually impaired people can
