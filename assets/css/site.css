@@ -367,7 +367,8 @@ strong { color: var(--text-strong); font-weight: 600; }
   font-size: 0.8rem;
 }
 .site-footer p { margin: 0; }
-.site-footer span { text-decoration: underline dotted; text-underline-offset: 3px; }
+.site-footer .sn-hint { margin-bottom: 0.4rem; }
+html { touch-action: manipulation; } /* double-tap is for the stars; pinch still zooms */
 
 /* ---------- Starfield telescope speech bubble ---------- */
 

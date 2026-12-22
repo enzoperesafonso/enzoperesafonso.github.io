@@ -3,7 +3,7 @@
   <div class="sb-id">
     <p class="sb-name"><a href="{{ '/' | relative_url }}">{{ a.name }}</a></p>
     <p class="sb-position">{{ a.position }}</p>
-    {%- if a.affiliation and a.affiliation != "" %}<p class="sb-position">{{ a.affiliation }}</p>{% endif %}
+    {%- if a.affiliation and a.affiliation != "" %}<p class="sb-position">{{ a.affiliation | replace: 'UCT', '<span id="taxi-rank">UCT</span>' }}</p>{% endif %}
   </div>
   <img class="sb-photo" src="{{ a.photo | relative_url }}" alt="{{ a.photo_alt | escape }}" width="900" height="1200">
   <nav aria-label="Main">

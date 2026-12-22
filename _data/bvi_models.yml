@@ -3,7 +3,6 @@
 # visually impaired audiences, with braille and text labels.
 
 - title: Galaxy morphology
-  badge: Tactile set
   image: /assets/images/models/bvi_galaxy_morphology.jpg
   image_alt: Rendered pair of tactile plaques for an Sc spiral galaxy, an idealised spiral beside the real galaxy M74, each with a braille label
   summary: >-
@@ -12,10 +11,8 @@
     to learn the shape by touch, paired with a real galaxy from the DESI
     Legacy Survey, plus hand-held 3D shapes showing how thick each kind of
     galaxy really is.
-  details: [16 plaques + 3D shapes, Braille and text labels]
 
 - title: Centaurus A in four kinds of light
-  badge: Multiwavelength
   image: /assets/images/models/bvi_centaurus_a.jpg
   image_alt: Rendered set of four tactile plaques of Centaurus A in radio, infrared, visible and ultraviolet light
   summary: >-
@@ -23,10 +20,8 @@
     infrared, visible and ultraviolet light, at the same scale and position,
     so features can be lined up by touch: the black hole's radio lobes, the
     warped dust disc and the young stars forming inside it.
-  details: [4 plaques, "SUMSS, WISE, DSS2, GALEX"]
 
 - title: Jupiter (JWST)
-  badge: JWST
   image: /assets/images/models/bvi_jupiter_jwst.jpg
   image_alt: Rendered tactile plaque of Jupiter, with horizontal ridges for its cloud bands, a ring for the Great Red Spot and a braille label
   summary: >-
@@ -34,20 +29,16 @@
     latest AstroTouch: the cloud belts and zones become ridges and grooves
     across the disc, the Great Red Spot a ring you can trace, and smaller
     storms bumps and ovals.
-  details: [JWST data, Braille and text labels]
 
 - title: Wolf-Rayet 140
-  badge: JWST
   image: /assets/images/models/bvi_wr140.jpg
   image_alt: Rendered tactile plaque of WR 140, with a fan of parallel curved ridges spreading out from the stars
   summary: >-
     JWST's mid-infrared image of a pair of massive stars whose colliding
     winds make a new dust shell every 8-year orbit. The shells become a fan
     of parallel curved ridges, like tree rings you can count with a finger.
-  details: [JWST MIRI data, Braille and text labels]
 
 - title: "GW150914: feel a gravitational wave"
-  badge: Gravitational waves
   image: /assets/images/models/bvi_gw150914.jpg
   image_alt: Rendered tactile plaque of the GW150914 signal, with a ridged strip above a raised wave that grows faster and taller before ringing down
   summary: >-
@@ -55,10 +46,8 @@
     holes. Running a finger left to right plays back the last tenth of a
     second: slow waves, the rising chirp, the merger and the ringdown. A
     second plaque sets what LIGO measured beside Einstein's prediction.
-  details: [LIGO data, 2 plaques]
 
 - title: Planet globes
-  badge: Planetary
   image: /assets/images/models/bvi_planet_globes.jpg
   image_alt: Rendered tactile globes of Mars, Jupiter and Earth, showing Mars's volcanoes and canyon, Jupiter's cloud bands and Earth's continents
   summary: >-
@@ -66,4 +55,3 @@
     real global maps: Olympus Mons and Valles Marineris on Mars, the Great
     Red Spot and cloud belts on Jupiter, and Earth's mountain ranges and
     mid-ocean ridges. Each prints in two halves without supports.
-  details: [5 globes, "MOLA, LOLA, ETOPO1, Hubble OPAL"]

@@ -5,26 +5,22 @@
 # `model_orbit:` optionally sets the starting camera angle.
 
 - title: SALT scale model
-  badge: Instrumentation
   image: /assets/images/models/salt_print.JPG
   image_alt: 3D-printed scale model of the Southern African Large Telescope
   summary: >-
     A scale model of the Southern African Large Telescope, including the
     segmented primary mirror and tracker assembly.
-  details: [Multi-part assembly, ~12 h print]
   link:
     label: Download files
     url: https://www.thingiverse.com/thing:7011667
 
 - title: PLATO scale model
-  badge: Spacecraft
   image: /assets/images/models/plato.jpg
   image_alt: Photo of the printed 1:40 model of ESA's PLATO spacecraft, showing its foil-wrapped sunshield and grid of 26 cameras
   summary: >-
     A 1:40 scale model of ESA's PLATO exoplanet mission, with the service
     module, sunshield, antenna and all 26 cameras mounted at their correct
     tilts on the optical bench, plus a display stand.
-  details: [Multi-part assembly, "1:40 scale"]
   link:
     label: Download files
     url:   https://makerworld.com/en/models/3661350-esa-plato-1-40-model#profileId-4202297

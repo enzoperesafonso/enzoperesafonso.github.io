@@ -60,19 +60,26 @@
         return img;
     });
 
+    // A rare visitor: about 1 fly-by in 20 is the space taxi instead of a telescope.
+    const taxiChance = 1 / 20;
+    const taxiImage = new Image();
+    taxiImage.src = assets + 'telescopes/taxi.png';
+
     const flyingTelescopes = [];
 
     function triggerFlyBy() {
         if (flyingTelescopes.length === 0 && !document.hidden) {
-            const edge = Math.floor(Math.random() * 4); // 0: top, 1: right, 2: bottom, 3: left
+            const isTaxi = Math.random() < taxiChance;
+            // 0: top, 1: right, 2: bottom, 3: left (the taxi always drives in from the left, nose first)
+            const edge = isTaxi ? 3 : Math.floor(Math.random() * 4);
             const telescope = {
-                img: telescopeImages[Math.floor(Math.random() * telescopeImages.length)],
+                img: isTaxi ? taxiImage : telescopeImages[Math.floor(Math.random() * telescopeImages.length)],
                 x: 0,
                 y: 0,
                 vx: 0,
                 vy: 0,
-                size: 75,
-                rotation: Math.random() * Math.PI * 2,
+                size: isTaxi ? 110 : 75,
+                rotation: isTaxi ? 0 : Math.random() * Math.PI * 2,
             };
 
             switch (edge) {
@@ -107,6 +114,166 @@
         setTimeout(triggerFlyBy, Math.random() * 15000 + 5000);
     }
 
+    // --- Taxi music ---
+    // Only plays when somebody calls the taxi (browsers block sound before a click), and only downloads then.
+    // To use another track, replace assets/audio/taxi.mp3. taxiLoop is the part that repeats, in seconds
+    // (set it to null to repeat the whole file).
+    const taxiVolume = 0.35;
+    const taxiDoppler = 0.025; // how much the pitch drops as it passes; 0 for none
+    const taxiLoop = { start: 0.5, end: 0.5 + 15.238 };
+    let audio = null;
+    let taxiTrack = null;
+    let taxiMusic = null;
+
+    async function playTaxiMusic(taxi) {
+        try {
+            if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+            audio.resume();
+            if (!taxiTrack) {
+                const file = await fetch(assets + '../audio/taxi.mp3');
+                if (!file.ok) return;
+                taxiTrack = await audio.decodeAudioData(await file.arrayBuffer());
+            }
+        } catch (err) {
+            return; // no sound, but the taxi still drives
+        }
+        if (!flyingTelescopes.includes(taxi)) return; // it left before the music loaded
+
+        const source = audio.createBufferSource();
+        source.buffer = taxiTrack;
+        source.loop = true;
+        if (taxiLoop) {
+            source.loopStart = taxiLoop.start;
+            source.loopEnd = taxiLoop.end;
+        }
+        const filter = audio.createBiquadFilter(); // muffled far away, clear up close
+        filter.type = 'lowpass';
+        const gain = audio.createGain();
+        gain.gain.value = 0;
+        const pan = audio.createStereoPanner ? audio.createStereoPanner() : null;
+        source.connect(filter);
+        filter.connect(gain);
+        if (pan) { gain.connect(pan); pan.connect(audio.destination); } else gain.connect(audio.destination);
+        taxiMusic = { taxi, source, filter, gain, pan, muted: false, horn: makeHorn(gain), nextHoot: audio.currentTime + 1 + Math.random() * 1.5 };
+        updateTaxiMusic();
+        source.start();
+    }
+
+    // Random hoots while the taxi drives. Each pattern is a list of [start, length] in seconds.
+    const hootVolume = 0.5;
+    const hootPatterns = [
+        [[0, 0.09], [0.17, 0.09]],                              // beep-beep
+        [[0, 0.09]],                                            // one quick one
+        [[0, 0.08], [0.14, 0.08], [0.28, 0.32]],                // beep-beep-beeeep
+        [[0, 0.5]],                                             // somebody is in the way
+        [[0, 0.07], [0.13, 0.07], [0.26, 0.07], [0.39, 0.07]]   // are you coming or not?
+    ];
+
+    // The horn: two buzzing metal discs a third apart, slightly out of tune, with a short echo off the street.
+    // It sits outside the taxi, so it skips the filter that muffles the music.
+    function makeHorn(gain) {
+        // Real horns are loudest around 2-3 kHz, well above the notes themselves.
+        const strength = [0, 0.5, 0.6, 0.75, 0.9, 1, 0.95, 0.8, 0.6, 0.42, 0.3, 0.2, 0.14, 0.1, 0.07, 0.05];
+        const buzz = audio.createPeriodicWave(new Float32Array(strength.length), new Float32Array(strength));
+
+        const street = audio.createBuffer(1, Math.round(audio.sampleRate * 0.45), audio.sampleRate);
+        const echo = street.getChannelData(0);
+        for (let i = 0; i < echo.length; i++) {
+            echo[i] = (Math.random() * 2 - 1) * Math.exp(-i / audio.sampleRate * 13);
+        }
+        const reverb = audio.createConvolver();
+        reverb.buffer = street;
+        const wet = audio.createGain();
+        wet.gain.value = 0.3;
+
+        const out = audio.createGain();
+        const body = audio.createBiquadFilter(); // takes the boom out, as a small horn has no bass
+        body.type = 'highpass';
+        body.frequency.value = 380;
+        out.connect(body);
+        body.connect(gain);
+        body.connect(reverb);
+        reverb.connect(wet);
+        wet.connect(gain);
+        return { out, buzz, tuning: 0.95 + Math.random() * 0.1 }; // every taxi's horn is a little different
+    }
+
+    function hoot({ source, horn }) {
+        const pattern = hootPatterns[Math.floor(Math.random() * hootPatterns.length)];
+        const start = audio.currentTime + 0.02;
+        const doppler = source.playbackRate.value;
+        for (const [at, length] of pattern) {
+            // A thumb is never perfectly on time.
+            const on = start + at * (0.95 + Math.random() * 0.15);
+            const off = on + length * (0.9 + Math.random() * 0.3);
+            const press = audio.createGain();
+            press.gain.value = 0;
+            press.gain.setTargetAtTime(hootVolume / 2, on, 0.007);
+            press.gain.setTargetAtTime(0, off, 0.018);
+            press.connect(horn.out);
+            for (const pitch of [408, 411, 512]) {
+                const note = pitch * horn.tuning * doppler;
+                const disc = audio.createOscillator();
+                disc.setPeriodicWave(horn.buzz);
+                disc.frequency.setValueAtTime(note * 0.93, on); // the disc takes a moment to get up to pitch
+                disc.frequency.setTargetAtTime(note, on, 0.012);
+                disc.frequency.setTargetAtTime(note * 0.95, off, 0.03);
+                disc.connect(press);
+                disc.start(on);
+                disc.stop(off + 0.15);
+            }
+        }
+    }
+
+    // Follows the taxi across the screen: louder, clearer and centred as it passes, with a small Doppler drop.
+    function updateTaxiMusic() {
+        if (!taxiMusic) return;
+        const { taxi, source, filter, gain, pan, muted } = taxiMusic;
+        const now = audio.currentTime;
+        if (!flyingTelescopes.includes(taxi)) {
+            gain.gain.setTargetAtTime(0, now, 0.05);
+            source.stop(now + 0.4);
+            taxiMusic = null;
+            return;
+        }
+        const place = (taxi.x + taxi.size / 2) / width * 2 - 1; // -1 left edge, 0 middle, 1 right edge
+        const near = Math.max(0, 1 - Math.abs(place) / 1.3);
+        gain.gain.setTargetAtTime(muted ? 0 : taxiVolume * near, now, 0.08);
+        filter.frequency.setTargetAtTime(500 + 11000 * near * near, now, 0.08);
+        source.playbackRate.setTargetAtTime(1 - taxiDoppler * Math.tanh(place * 3), now, 0.08);
+        if (pan) pan.pan.setTargetAtTime(Math.max(-0.8, Math.min(0.8, place)), now, 0.08);
+        if (now >= taxiMusic.nextHoot) {
+            hoot(taxiMusic);
+            taxiMusic.nextHoot = now + 1.5 + Math.random() * 3.5;
+        }
+    }
+
+    // The taxi stops moving while the tab is hidden, so its music pauses too.
+    document.addEventListener('visibilitychange', () => {
+        if (audio) document.hidden ? audio.suspend() : audio.resume();
+    });
+
+    // Secret: clicking "UCT" in the sidebar calls the taxi (one at a time). Clicking again mutes its music.
+    const taxiRank = document.getElementById('taxi-rank');
+    let calledAt = 0;
+    if (taxiRank && !reduceMotion) {
+        taxiRank.addEventListener('click', () => {
+            if (flyingTelescopes.some(tele => tele.img === taxiImage)) {
+                // Wait a moment first, so that a double-click doesn't mute it straight away.
+                if (taxiMusic && Date.now() - calledAt > 800) taxiMusic.muted = !taxiMusic.muted;
+                return;
+            }
+            calledAt = Date.now();
+            const taxi = {
+                img: taxiImage, size: 110, rotation: 0,
+                x: -110, y: height * (0.2 + Math.random() * 0.5),
+                vx: 1.6, vy: (Math.random() * 2 - 1) * 0.15,
+            };
+            flyingTelescopes.push(taxi);
+            playTaxiMusic(taxi);
+        });
+    }
+
     // --- Supernovas & Remnants ---
     const supernovas = [];
     // Each image is only downloaded when it is first needed. Credits (images cut out and recoloured slightly):
@@ -115,69 +282,173 @@
     //   kepler   Kepler: NASA/Chandra X-ray Observatory (PIA06908)
     //   sn1987a  SN 1987A: NASA, ESA, STScI and partners (STScI 2017-08)
     //   snr0509  SNR 0509-67.5: NASA, ESA, Hubble Heritage Team (via NASA Goddard)
-    const remnantSources = [
-        'ui/m1.webp', 'remnants/casa.webp', 'remnants/tycho.webp',
-        'remnants/kepler.webp', 'remnants/sn1987a.webp', 'remnants/snr0509.webp'
+    const remnantTypes = [
+        { src: 'ui/m1.webp', name: 'the Crab Nebula' },
+        { src: 'remnants/casa.webp', name: 'Cassiopeia A' },
+        { src: 'remnants/tycho.webp', name: 'Tycho’s supernova' },
+        { src: 'remnants/kepler.webp', name: 'Kepler’s supernova' },
+        { src: 'remnants/sn1987a.webp', name: 'SN 1987A' },
+        { src: 'remnants/snr0509.webp', name: 'SNR 0509-67.5' }
     ];
     const remnantImages = {};
-    let remnantQueue = [];
+    const maxRemnants = 3; // on screen at once
 
-    // Go through every remnant in a random order before repeating any.
+    // Which remnants this visitor has made, remembered until they close the tab.
+    let found = [];
+    try { found = JSON.parse(sessionStorage.getItem('remnants')) || []; } catch { /* start fresh */ }
+    found = found.filter(src => remnantTypes.some(t => t.src === src));
+
+    // Pick one they haven't made yet; once they have them all, any but the last one.
+    let lastRemnant = null;
     function nextRemnant() {
-        if (remnantQueue.length === 0) {
-            remnantQueue = remnantSources.slice();
-            for (let i = remnantQueue.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [remnantQueue[i], remnantQueue[j]] = [remnantQueue[j], remnantQueue[i]];
-            }
+        const fresh = remnantTypes.filter(t => !found.includes(t.src));
+        const pool = fresh.length ? fresh : remnantTypes.filter(t => t !== lastRemnant);
+        lastRemnant = pool[Math.floor(Math.random() * pool.length)];
+        if (!remnantImages[lastRemnant.src]) {
+            remnantImages[lastRemnant.src] = new Image();
+            remnantImages[lastRemnant.src].src = assets + lastRemnant.src;
         }
-        const src = remnantQueue.pop();
-        if (!remnantImages[src]) {
-            remnantImages[src] = new Image();
-            remnantImages[src].src = assets + src;
-        }
-        return remnantImages[src];
+        return lastRemnant;
     }
     const remnants = [];
 
     let activeBubble = null;
 
-    const messages = [
-        "Just passing through, don't mind me.",
-        "Is it just me, or is the universe getting bigger?",
-        "Scanning for snacks... I mean, stars.",
-        "Still looking for the edge of the map.",
-        "One person's noise is another's PhD thesis.",
-        "My error bars are actually quite fashionable.",
-        "Wait, was that a planet or a smudge on my lens?",
-        "The stars are being very quiet today.",
-        "I'm 99% sure that's a galaxy. 1% sure it's dust.",
-        "Perspective is everything out here.",
-        "Just a bucket of mirrors doing its best.",
-        "Wait, is my lens cap still on?",
-        "Collecting photons and cosmic vibes.",
-        "I'm not lost, I'm 'exploring'.",
-        "Data looks good, expectations are managed.",
-        "The void is surprisingly chatty.",
-        "Trying my best to stay in focus.",
-        "Space is big. You just won't believe how vastly, hugely, mind-bogglingly big it is.",
-        "Is Overleaf still down?",
-        "I'm here for the science, staying for the view.",
-        "Within uncertainty, everything is possible.",
-        "Just a humble observer of the grand design.",
-        "Beep beep... I mean, science."
-    ];
+    // What each telescope says when double-clicked. The names match the image file names.
+    const telescopeLines = {
+        hubble: [
+            "I needed glasses at first. We don't talk about it.",
+            "Over 35 and still got it.",
+            "Reviewer 2 wants more data."
+        ],
+        jwst: [
+            "Do NOT turn me towards the Sun.",
+            "I unfolded myself in space. What did you do today?",
+            "Is Overleaf still down?"
+        ],
+        voyager: [
+            "Are we there yet?",
+            "I left in 1977 and nobody has said turn back.",
+            "I brought a record. Nobody out here has a player."
+        ],
+        chandra: [
+            "I see right through you. X-rays, sorry.",
+            "One person's noise is another's PhD thesis."
+        ],
+        swift: [
+            "Gamma-ray burst! Gotta go!",
+            "Sorry, can't chat, something just exploded."
+        ],
+        plato: [
+            "26 cameras and I still blinked.",
+            "Looking for somewhere nice. Rocky, warm, good star."
+        ],
+        tess: [
+            "That star just blinked. I'm telling everyone.",
+            "I've been staring at this star for 27 days. It's not weird.",
+            "Wait, was that a planet or a smudge on my lens?"
+        ],
+        gaia: [
+            "I've retired. I counted nearly two billion stars, I'm tired.",
+            "I know exactly where you are."
+        ],
+        roman: [
+            "New here! Which way to the dark energy?",
+            "Like Hubble, but I can fit the whole family in."
+        ],
+        taxi: [
+            "Mowbray, Claremont, Andromeda!",
+            "Room for one more! Squeeze in, squeeze in.",
+            "Short left after Saturn, driver!"
+        ]
+    };
+    const lastLine = {};
 
+    // One of this telescope's own lines, never the same one twice in a row.
+    function lineFor(id) {
+        const pool = telescopeLines[id].filter(line => line !== lastLine[id]);
+        lastLine[id] = pool[Math.floor(Math.random() * pool.length)];
+        return lastLine[id];
+    }
+
+    // Blow up a star and leave a remnant behind.
+    function explode(star) {
+        supernovas.push({
+            x: star.x, y: star.y, radius: 0, alpha: 1,
+            maxRadius: Math.random() * 100 + 100,
+        });
+
+        // Make room by fading the oldest remnant.
+        const active = remnants.filter(r => r.state !== 'fading');
+        if (active.length >= maxRemnants) active[0].state = 'fading';
+
+        const type = nextRemnant();
+        const maxAlphaValue = 0.8;
+        remnants.push({
+            x: star.x, y: star.y, speed: star.speed * 0.5,
+            img: remnantImages[type.src],
+            size: 0, maxSize: (Math.random() * 80 + 40) * 2,
+            alpha: maxAlphaValue, maxAlpha: maxAlphaValue,
+            state: 'growing', rotation: Math.random() * Math.PI * 2,
+        });
+
+        // A new star drifts in from the bottom to replace it.
+        star.x = Math.random() * width;
+        star.y = height;
+        announce(type);
+    }
+
+    // --- The hint in the footer ---
+    const hint = document.getElementById('sn-hint');
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+
+    function announce(type) {
+        const isNew = !found.includes(type.src);
+        if (isNew) {
+            found.push(type.src);
+            try { sessionStorage.setItem('remnants', JSON.stringify(found)); } catch { /* not remembered */ }
+        }
+        if (!hint) return;
+        const left = remnantTypes.length - found.length;
+        hint.textContent = !isNew ? `You made ${type.name} again.`
+            : left ? `You made ${type.name}! ${left} more to find.`
+            : `You made ${type.name}! That’s all ${remnantTypes.length} remnants.`;
+    }
+
+    if (hint) {
+        if (touch) hint.textContent = hint.textContent.replace('Double-click', 'Double-tap');
+        hint.hidden = false;
+    }
+
+    // Phones don't all report a double-tap as a double-click, so watch for one directly.
+    let lastTap = { time: 0, x: 0, y: 0 };
+    let lastDoubleTap = 0;
+    document.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'touch') return;
+        const now = Date.now();
+        if (now - lastTap.time < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+            lastDoubleTap = now;
+            lastTap = { time: 0, x: 0, y: 0 };
+            poke(e, 45); // fingers are less precise than a mouse
+        } else {
+            lastTap = { time: now, x: e.clientX, y: e.clientY };
+        }
+    });
     document.addEventListener('dblclick', (e) => {
+        if (Date.now() - lastDoubleTap > 700) poke(e, 25);
+    });
+
+    // Double-click or double-tap: a telescope talks, a star explodes.
+    function poke(e, reach) {
+        if (e.target.closest && e.target.closest('a, button, summary, video, input')) return;
         const x = e.clientX;
         const y = e.clientY;
 
         // Check for telescope click
         for (const tele of flyingTelescopes) {
             if (x >= tele.x && x <= tele.x + tele.size && y >= tele.y && y <= tele.y + tele.size) {
-                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-                const telescopeName = tele.img.src.split('/').pop().split('.')[0].toUpperCase();
-                showBubble(tele, `${randomMessage} \n - ${telescopeName}`);
+                const id = tele.img.src.split('/').pop().split('.')[0];
+                showBubble(tele, `${lineFor(id)}\n– ${id.toUpperCase()}`);
                 return;
             }
         }
@@ -193,26 +464,8 @@
             }
         });
 
-        if (closestStar && minDistance < 20) {
-            if (remnants.length === 0 && Math.random() < 0.50) {
-                supernovas.push({
-                    x: closestStar.x, y: closestStar.y, radius: 0, alpha: 1,
-                    maxRadius: Math.random() * 100 + 100,
-                });
-                const index = stars.indexOf(closestStar);
-                if (index > -1) stars.splice(index, 1);
-
-                const maxAlphaValue = 0.8;
-                remnants.push({
-                    x: closestStar.x, y: closestStar.y, speed: closestStar.speed * 0.5,
-                    img: nextRemnant(),
-                    size: 0, maxSize: (Math.random() * 80 + 40) * 2,
-                    alpha: maxAlphaValue, maxAlpha: maxAlphaValue,
-                    state: 'growing', rotation: Math.random() * Math.PI * 2,
-                });
-            }
-        }
-    });
+        if (closestStar && minDistance < reach) explode(closestStar);
+    }
 
     function showBubble(telescope, message) {
         if (activeBubble) {
@@ -334,6 +587,7 @@
             }
         }
         updateBubblePosition();
+        updateTaxiMusic();
     }
 
     function animate() {
