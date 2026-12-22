@@ -1,44 +1,33 @@
 # Homepage content. Text fields accept Markdown (links, *italics*, **bold**).
 
-greeting: Hello!
+greeting: Hi, I'm Enzo!
 
 # First paragraph on the homepage. It is followed by your featured projects
 # (featured: true in projects.yml) as a short bullet list.
 intro: |
-  I study exoplanets, and I build the telescope systems that help us observe
-  them. My research interests are transits, the stars planets orbit, and
-  time-domain astronomy. For my Honours thesis I tested how well different
-  search algorithms recover transiting planets in KELT survey data.
+  I look for planets around other stars, and I help bring the telescopes that
+  watch them to life.
 
-  On the instrumentation side, I designed the new control system for
-  ROTSE-IIIc, a 0.45 m robotic telescope in Namibia that has been observing
-  again since 2025 after nearly a decade dormant. I write hardware drivers,
-  design electronics and 3D-printed parts, and contribute to
-  [pyobs](https://www.pyobs.org) and SAAO's Intelligent Observatory.
-  Selected work:
+  Spotting a planet is a bit like standing at UCT, staring at a candle on Robben
+  Island, and trying to notice a flea walk across it. I still can't quite
+  believe it works, and that's why I love it.
+
+  I'm just as happy with a screwdriver as with a light curve. My favourite
+  project so far is ROTSE-IIIc, a robotic telescope in Namibia that sat silent
+  for nearly a decade. I designed its new control system, and it has been
+  watching the sky again since 2025.
+
+  I also like making things that bring the sky a little closer, whether that's a
+  galaxy you can feel with your fingertips or a tiny LED panel that knows where
+  Voyager is. Away from telescopes, I'm usually near the sea, where I volunteer
+  as a surf-rescue lifeguard.
+
+  Some good places to start:
 
 # Shown after the project list.
 outro: |
-  **Instrumentation skills:** observatory control (pyobs, asyncio) · camera,
-  mount, focuser and roof drivers · embedded systems (ESP32, Raspberry Pi) ·
-  PCB design (KiCad) · CAD and 3D printing (Fusion 360)
-
-  Next, I'd like to use robotic telescopes to follow up transiting planets.
-
-  **Just for fun:** [What colour are the stars?](/star-colours/) Slide from
-  the coolest stars to the hottest and see for yourself.
-
-# Education list on the homepage, newest first. Delete all items to hide it.
-education:
-  - degree: MSc in Astronomy
-    place: University of Cape Town and SAAO
-    years: from 2027
-  - degree: Honours in astronomy
-    place: National Astrophysics and Space Science Programme (NASSP)
-    years: "2026"
-  - degree: BSc in Astrophysics & Physics
-    place: University of Cape Town
-    years: 2022 – 2025
+  Have a look around, and if you'd like to chat about planets, telescopes or
+  outreach, [say hello](mailto:enzo.p.afonso@gmail.com).
 
 # Your current degree. This sentence stays hidden until `institution` is
 # filled in, then reads: "I'm currently doing a <degree> at <institution>,

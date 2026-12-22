@@ -30,18 +30,23 @@
       <p class="type"><span id="type"></span> <span class="muted" id="temp"></span></p>
       <button class="hex" id="hex" type="button" title="Copy this colour code"><i id="swatch"></i><span id="hexval"></span><small id="copied" aria-live="polite">copy</small></button>
       <p id="blurb" class="blurb"></p>
-      <svg id="chart" viewBox="0 0 300 104" role="img" aria-labelledby="chart-cap">
+      <div class="legend">
+        <label class="k-star"><input type="checkbox" id="show-star" checked>Stellar spectra <a id="source" target="_blank" rel="noopener"></a></label>
+        <label class="k-bb"><input type="checkbox" id="show-bb" checked>Blackbody</label>
+        <label class="k-eye"><input type="checkbox" id="show-eye" checked>Your eye</label>
+      </div>
+      <svg id="chart" viewBox="0 0 360 168" role="img" aria-label="Light at each wavelength from 300 to 1000 nanometres: the star's spectrum, a blackbody at the same temperature, and the response of the eye's three kinds of cone">
         <defs><linearGradient id="rainbow">
           <stop offset="0" stop-color="#7a3cff"/><stop offset=".2" stop-color="#3f6bff"/><stop offset=".33" stop-color="#28c8d8"/><stop offset=".45" stop-color="#48d860"/><stop offset=".55" stop-color="#f0e050"/><stop offset=".67" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e03030"/>
         </linearGradient><clipPath id="under"><path id="area"/></clipPath></defs>
-        <rect id="band" y="4" height="80" fill="url(#rainbow)" clip-path="url(#under)" opacity=".75"/>
-        <path id="curve" fill="none" stroke="#d8dce3" stroke-width="1.5"/>
-        <path d="M0 84.5H300" stroke="rgba(255,255,255,.2)"/>
-        <g fill="#9199a8" font-size="9"><text x="0" y="98">ultraviolet</text><text id="vis" y="98" text-anchor="middle">visible</text><text x="300" y="98" text-anchor="end">infrared</text></g>
+        <g id="g-star"><rect id="band" y="0" height="150" fill="url(#rainbow)" clip-path="url(#under)" opacity=".5"/><path id="star-line"/></g>
+        <g id="g-eye"><path id="cone2"/><path id="cone1"/><path id="cone0"/></g>
+        <path id="bb-line"/>
+        <path d="M0 150.5H360" stroke="rgba(255,255,255,.25)"/>
+        <g id="ticks"></g><text x="360" y="164" text-anchor="end">nm</text>
       </svg>
-      <p id="chart-cap" class="cap"></p>
       <div class="switches">
-        <label><input type="checkbox" id="compare"> Compare with a blackbody</label>
+        <label><input type="checkbox" id="compare"> Compare star with blackbody</label>
         <label><input type="checkbox" id="screen"> Adjust for screens <a href="#screens" aria-label="What does adjust for screens mean?">?</a></label>
       </div>
     </div>
@@ -54,37 +59,78 @@
   </section>
 
   <article>
-    <h2>The paper behind it</h2>
+    <section>
+      <h2>The paper behind it</h2>
+      <div>
     <p>The colours come from <a href="https://arxiv.org/abs/2101.06254">Digital color codes of stars</a> by Jan-Vincent Harre and René Heller (2021), one of my favourite papers. It asks a question almost everyone has had: if you could look at a star up close, what colour would it be? Then it answers with colour codes you can actually use.</p>
+      </div>
+    </section>
 
-    <h2>How they did it</h2>
+    <section>
+      <h2>How they did it</h2>
+      <div>
     <ol>
       <li><strong>Start with a realistic spectrum.</strong> They used detailed models of starlight, PHOENIX for cooler stars and TLUSTY for hotter ones, which include the light absorbed by atoms and molecules in the star's atmosphere.</li>
       <li><strong>Look at it with human eyes.</strong> Each spectrum is weighted by how strongly our colour vision responds at every wavelength.</li>
       <li><strong>Turn that into red, green and blue.</strong> The result is a code for each kind of star.</li>
     </ol>
+      </div>
+    </section>
 
-    <h2>What they found</h2>
+    <section>
+      <h2>Reading the chart</h2>
+      <div>
+    <ul>
+      <li><strong>Stellar spectra:</strong> the white line, with the part we can see filled in. The dips are atoms and molecules in the star’s atmosphere soaking up light. Go to the M dwarfs to see how much molecules such as titanium oxide take out.</li>
+      <li><strong>Blackbody:</strong> the dashed line, a perfectly smooth glow at the same temperature. The gap between the two is why the colours differ.</li>
+      <li><strong>Your eye:</strong> the three kinds of cone cell, sensitive to long, medium and short wavelengths. Only light under these curves affects the colour you see.</li>
+    </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>What they found</h2>
+      <div>
     <ul>
       <li><strong>Red dwarfs aren't red.</strong> They come out orange.</li>
       <li><strong>Nothing on the main sequence is yellow, green, cyan or purple.</strong> It runs from orange, through white, to blue.</li>
-      <li><strong>Stars aren't perfect blackbodies.</strong> The usual shortcut makes the coolest stars too red and the hot ones not blue enough. Tick “Compare with a blackbody” to see it.</li>
+      <li><strong>Stars aren't perfect blackbodies.</strong> The usual shortcut makes the coolest stars too red and the hot ones not blue enough. Tick “Compare star with blackbody” to see it.</li>
     </ul>
+      </div>
+    </section>
 
-    <h2>So why no green stars?</h2>
+    <section>
+      <h2>So why no green stars?</h2>
+      <div>
     <p>The Sun's blackbody curve peaks close to green, but it also gives off plenty of red and blue. Our eyes blend all of it into something near white. Make a star cooler and red wins; make it hotter and blue wins. Green never gets to be on its own.</p>
+      </div>
+    </section>
 
-    <h2 id="screens">What “Adjust for screens” does</h2>
-    <p>The paper lists <em>linear</em> values, which are proportional to the amount of light. Screens expect values that have been brightened by a standard curve first, called gamma. Used directly, as they are by default here, the codes look more saturated than the light itself would. The switch applies that curve, so the colours turn paler and probably closer to what you'd see. This step is my addition, not the paper's.</p>
+    <section>
+      <h2 id="screens">What “Adjust for screens” does</h2>
+      <div>
+    <p>The paper lists <em>linear</em> values, which are proportional to the amount of light. The authors’ code leaves the next step as a to-do. Screens expect values that have been brightened by a standard curve first, called gamma. Used directly, as they are by default here, the codes look more saturated than the light itself would. The switch applies that curve, so the colours turn paler and probably closer to what you'd see. This step is my addition, not the paper's.</p>
+      </div>
+    </section>
 
-    <h2>Why it matters to me</h2>
+    <section>
+      <h2>Why it matters to me</h2>
+      <div>
     <p>Planets are measured against their stars, so exoplanet work starts with starlight. There are two nice connections to my own work, too: Heller co-wrote Transit Least Squares with Michael Hippke, one of the planet-search methods I tested in my Honours thesis, and the PHOENIX library was led by Tim-Oliver Husser, who I work with on pyobs.</p>
+      </div>
+    </section>
 
-    <h2>Small print</h2>
-    <p class="muted">Star colours are 24 main-sequence entries from the paper and apply to the centre of the disc. The surface texture, darkened edge and glow are for looks, and every star is drawn the same size. The curve and the blackbody colours are my own calculations. Named stars are matched to the nearest entry, so they're approximate.</p>
+    <section>
+      <h2>Small print</h2>
+      <div>
+    <p class="muted">Star colours are 24 main-sequence entries from the paper and apply to the centre of the disc. The surface texture, darkened edge and glow are for looks, and every star is drawn the same size. Named stars are matched to the nearest entry, so they’re approximate.</p>
+    <p class="muted">The spectra are the same kinds of models the paper used, smoothed to 2 nm: <a href="https://phoenix.astro.physik.uni-goettingen.de/">PHOENIX</a> (Husser et al. 2013) up to 12,000 K, and TLUSTY (Lanz &amp; Hubeny 2003, 2007), from the <a href="http://svo2.cab.inta-csic.es/theory/newov2/">SVO model server</a>, above that. Running the full spectra through the authors’ <a href="https://github.com/janvincentharre/spec2col">code</a> gives back the published colours to within 2 steps out of 255. Blackbody colours come from the authors’ <a href="https://doi.org/10.5281/zenodo.4090873">data release</a> (CC BY 4.0) and code. Cone curves are from Stockman &amp; Sharpe (2000).</p>
     <p><a href="/projects.html">More projects</a></p>
+      </div>
+    </section>
   </article>
 </main>
+<script src="spectra.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

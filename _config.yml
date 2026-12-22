@@ -23,10 +23,10 @@ lang: en
 author:
   name: Enzo Peres Afonso
   # Shown under your name in the sidebar.
-  position: Incoming MSc student in Astronomy
-  affiliation: "University of Cape Town · South African Astronomical Observatory"  # shown under your position; blank to hide
+  position: MSc student
+  affiliation: "Astronomy · UCT & SAAO"  # shown under your position; blank to hide
   email: enzo.p.afonso@gmail.com
-  cv: ""          # path to your CV PDF; blank hides the CV link in the sidebar (file is /assets/pdfs/CV.pdf)
+  cv: /assets/pdfs/CV.pdf   # path to your CV PDF; blank hides the CV link in the sidebar (file is /assets/pdfs/CV.pdf)
   photo: /assets/images/ui/me.jpg
   photo_alt: Enzo smiling in front of a telescope at dusk
 

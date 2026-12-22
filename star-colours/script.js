@@ -10,9 +10,9 @@
     ['A4V',8400,'#8da6ff'],['A0V',9600,'#7d99ff'],['B8V',12000,'#718fff'],['B5V',16000,'#6988ff'],
     ['B1V',26000,'#5f80ff'],['O8V',35000,'#5b7cff'],['O5V',40000,'#5b7bff'],['O1V',55000,'#5c7cff']
   ];
-  // Blackbody colours at the same temperatures, as linear RGB like the paper's codes.
-  // Computed with the Wyman et al. (2013) fits to the CIE 1931 colour matching functions.
-  const BLACKBODY = ["#ff741a","#ff8a2d","#ff9d42","#ffae5a","#ffb96c","#ffbc72","#ffc37e","#ffce97","#ffd9af","#ffdfc0","#ffe4cc","#ffeadc","#fff1f2","#f8f0ff","#e0e0ff","#d3d7ff","#bfc8ff","#aab9ff","#92a6ff","#7f95ff","#6d86ff","#6780ff","#657eff","#627bff"];
+  // Blackbody colours at the same temperatures: the authors' table up to 12,000 K
+  // (doi:10.5281/zenodo.4090873), and their code, spec2col, above that.
+  const BLACKBODY = ["#ff6e17", "#ff8429", "#ff973e", "#ffa855", "#ffb367", "#ffb76d", "#ffbe79", "#ffca92", "#ffd5ab", "#ffddbd", "#ffe1c9", "#ffe8da", "#fff0f1", "#f7f0ff", "#dddfff", "#d0d6ff", "#bbc7ff", "#a5b8ff", "#8ca4ff", "#7894ff", "#6585ff", "#5f7fff", "#5d7eff", "#5a7aff"];
   const BLURBS = {
     M: 'We call these red dwarfs, but to the eye they would look orange. They are the most common stars in the Galaxy.',
     K: 'Orange fades towards cream as the star gets hotter. K dwarfs burn steadily for tens of billions of years.',
@@ -106,22 +106,26 @@
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; }).observe(canvas);
 
-  // ---------- Blackbody curve, 200 to 1400 nm ----------
-  const X = nm => (nm - 200) / 4;
-  function drawCurve(T) {
-    const planck = nm => { const w = nm * 1e-9; return 1 / (w ** 5 * Math.expm1(0.014387769 / (w * T))); };
-    const pts = [];
-    for (let nm = 200; nm <= 1400; nm += 10) pts.push([nm, planck(nm)]);
-    const top = Math.max(...pts.map(p => p[1]));
-    const d = 'M' + pts.map(([nm, v]) => `${X(nm).toFixed(1)} ${(84 - 76 * v / top).toFixed(1)}`).join('L');
-    $('curve').setAttribute('d', d);
-    $('area').setAttribute('d', d + 'L300 84L0 84Z');
-    const peak = Math.round(2897772 / T);
-    const where = peak < 380 ? 'in the ultraviolet' : peak > 750 ? 'in the infrared' : 'in visible light';
-    $('chart-cap').textContent = `Blackbody curve at this temperature. It peaks at ${peak} nm, ${where}.`;
-  }
+  // ---------- Chart: star spectrum, blackbody and eye response, 300 to 1000 nm ----------
+  const N = SPECTRA[0].length, BASE = 150, TOP = 8;
+  const nmAt = k => 300 + 2 * k, X = nm => (nm - 300) / 700 * 360;
+  const path = v => 'M' + v.map((y, k) => `${X(nmAt(k)).toFixed(1)} ${(BASE - (BASE - TOP) * y).toFixed(1)}`).join('L');
+  const close = d => `${d}L360 ${BASE}L0 ${BASE}Z`;
+  CONES.forEach((c, k) => $('cone' + k).setAttribute('d', close(path(c.map(v => v / 999)))));
   $('band').setAttribute('x', X(380)); $('band').setAttribute('width', X(750) - X(380));
-  $('vis').setAttribute('x', (X(380) + X(750)) / 2);
+  $('ticks').innerHTML = [400, 500, 600, 700, 800, 900].map(nm => `<text x="${X(nm)}" y="164" text-anchor="middle">${nm}</text>`).join('');
+
+  function drawChart(i) {
+    const T = STARS[i][1], star = path(SPECTRA[i].map(v => v / 999));
+    const planck = Array.from({ length: N }, (_, k) => { const w = nmAt(k) * 1e-9; return 1 / (w ** 5 * Math.expm1(0.014387769 / (w * T))); });
+    const top = Math.max(...planck);
+    $('star-line').setAttribute('d', star);
+    $('area').setAttribute('d', close(star));
+    $('bb-line').setAttribute('d', path(planck.map(v => v / top * BB_TOP[i])));
+    $('g-star').style.display = $('show-star').checked ? '' : 'none';
+    $('bb-line').style.display = $('show-bb').checked ? '' : 'none';
+    $('g-eye').style.display = $('show-eye').checked ? '' : 'none';
+  }
 
   // ---------- Controls ----------
   function update() {
@@ -138,10 +142,14 @@
       : `A ${type} star in its computed colour, ${h}`);
     const n = STARS.length;
     $('track').style.background = `linear-gradient(90deg,${STARS.map((s, k) => `${hex(shown(s[2]))} ${100 * k / n}% ${100 * (k + 1) / n}%`).join(',')})`;
-    drawCurve(T);
+    drawChart(i);
+    const cool = T <= 12000; // which model library this star's spectrum comes from
+    $('source').textContent = cool ? 'PHOENIX' : 'TLUSTY';
+    $('source').href = cool ? 'https://phoenix.astro.physik.uni-goettingen.de/' : 'http://svo2.cab.inta-csic.es/theory/newov2/';
+    $('source').title = `Model spectrum from ${cool ? 'PHOENIX (Husser et al. 2013)' : 'TLUSTY (Lanz & Hubeny), via the SVO model server'}`;
     if (calm) { now = goal; nowBB = goalBB; paint(0); }
   }
-  [slider, compare, screen].forEach(el => el.addEventListener('input', update));
+  [slider, compare, screen, $('show-star'), $('show-bb'), $('show-eye')].forEach(el => el.addEventListener('input', update));
 
   [...'MKGFABO'].forEach(c => {
     const s = document.createElement('span');

@@ -26,12 +26,4 @@ nav: home
   {{ profile.outro | markdownify }}
 </div>
 
-{%- if profile.education and profile.education.size > 0 %}
-<h2>Education</h2>
-<ul class="news">
-  {%- for e in profile.education %}
-  <li><span class="news-date">{{ e.years }}</span>{{ e.degree }}, {{ e.place }}</li>
-  {%- endfor %}
-</ul>
-{%- endif %}
 

@@ -48,6 +48,7 @@
     }
 
     // --- Telescopes ---
+    // roman.png: NASA's Goddard Space Flight Center (brightened)
     const telescopeSources = [
         'jwst.png', 'hubble.png', 'voyager.png',
         'chandra.png', 'swift.png', 'plato.png',
@@ -108,11 +109,35 @@
 
     // --- Supernovas & Remnants ---
     const supernovas = [];
-    const remnantImages = ['m1.webp'].map(src => {
-        const img = new Image();
-        img.src = assets + 'ui/' + src;
-        return img;
-    });
+    // Each image is only downloaded when it is first needed. Credits (images cut out and recoloured slightly):
+    //   casa     Cassiopeia A: NASA/JPL-Caltech/STScI/CXC/SAO (PIA03519)
+    //   tycho    Tycho: MPIA/NASA/Calar Alto Observatory (PIA11435)
+    //   kepler   Kepler: NASA/Chandra X-ray Observatory (PIA06908)
+    //   sn1987a  SN 1987A: NASA, ESA, STScI and partners (STScI 2017-08)
+    //   snr0509  SNR 0509-67.5: NASA, ESA, Hubble Heritage Team (via NASA Goddard)
+    const remnantSources = [
+        'ui/m1.webp', 'remnants/casa.webp', 'remnants/tycho.webp',
+        'remnants/kepler.webp', 'remnants/sn1987a.webp', 'remnants/snr0509.webp'
+    ];
+    const remnantImages = {};
+    let remnantQueue = [];
+
+    // Go through every remnant in a random order before repeating any.
+    function nextRemnant() {
+        if (remnantQueue.length === 0) {
+            remnantQueue = remnantSources.slice();
+            for (let i = remnantQueue.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [remnantQueue[i], remnantQueue[j]] = [remnantQueue[j], remnantQueue[i]];
+            }
+        }
+        const src = remnantQueue.pop();
+        if (!remnantImages[src]) {
+            remnantImages[src] = new Image();
+            remnantImages[src].src = assets + src;
+        }
+        return remnantImages[src];
+    }
     const remnants = [];
 
     let activeBubble = null;
@@ -180,7 +205,7 @@
                 const maxAlphaValue = 0.8;
                 remnants.push({
                     x: closestStar.x, y: closestStar.y, speed: closestStar.speed * 0.5,
-                    img: remnantImages[Math.floor(Math.random() * remnantImages.length)],
+                    img: nextRemnant(),
                     size: 0, maxSize: (Math.random() * 80 + 40) * 2,
                     alpha: maxAlphaValue, maxAlpha: maxAlphaValue,
                     state: 'growing', rotation: Math.random() * Math.PI * 2,
@@ -235,7 +260,7 @@
         });
 
         remnants.forEach(rem => {
-            if (!rem.img.complete) return;
+            if (!rem.img.complete || !rem.img.naturalWidth) return;
             ctx.save();
             ctx.globalAlpha = rem.alpha;
             ctx.translate(rem.x, rem.y);

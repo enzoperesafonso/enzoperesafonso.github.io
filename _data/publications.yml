@@ -17,9 +17,9 @@ papers:
 software:
   - authors: "**Peres Afonso, E.**"
     title: >-
-      SALTshaker: A Community Python Package Visibility and Observation
-      Planning for the Southern African Large Telescope
-    venue: Zenodo, version 0.2.1
+      saltshaker: A community Python package for visibility and observation
+      planning with the Southern African Large Telescope
+    venue: Zenodo, version 1.1.0
     year: 2026
     links:
       - label: DOI

@@ -6,12 +6,12 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-
 :focus-visible{outline:2px solid var(--link);outline-offset:3px}
 [hidden]{display:none!important}
 .muted{color:var(--muted)}
-.back{position:absolute;z-index:2;top:1.25rem;left:2rem;font-size:.9rem}
+.back{position:absolute;z-index:2;top:1.25rem;left:max(2rem,calc(50% - 620px + 2rem));font-size:.9rem}
 h1,h2,strong{color:var(--strong);font-weight:600}
 h1{font-size:1.5rem;line-height:1.25;margin:0 0 .3rem}
 p{margin:0 0 1rem}
 
-.toy{display:grid;grid-template:minmax(0,1fr) auto/minmax(280px,340px) minmax(0,1fr);height:100vh;height:100svh;min-height:680px;max-width:1240px;margin:0 auto;padding:3.75rem 2rem 1.5rem;gap:1rem 3rem}
+.toy{display:grid;grid-template:minmax(0,1fr) auto/minmax(300px,380px) minmax(0,1fr);height:100vh;height:100svh;min-height:800px;max-width:1240px;margin:0 auto;padding:3.75rem 2rem 1.5rem;gap:1rem 3rem}
 .info{grid-area:1/1;align-self:center}
 .stage{grid-area:1/2;position:relative;min-height:0}
 .strip{grid-area:2/1/3/3}
@@ -19,15 +19,24 @@ p{margin:0 0 1rem}
 .split-labels{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;font-size:.85rem;color:var(--muted)}
 .split-labels span:first-child{text-align:right}
 
-.lead{color:var(--muted);margin-bottom:1.25rem}
+.lead{color:var(--muted);margin-bottom:.9rem}
 .type{margin:0 0 .5rem;font-size:1.05rem}.type span:first-child{color:var(--strong);font-weight:600}
 .hex{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .7rem;border:1px solid var(--line);background:none;color:var(--strong);font:inherit;cursor:pointer}
 .hex:hover{border-color:rgba(255,255,255,.35)}
 .hex i{width:1.3rem;height:1.3rem;border-radius:50%}
 .hex span{font-variant-numeric:tabular-nums}.hex small{color:var(--muted)}
-.blurb{margin:.9rem 0 1rem;min-height:5em}
+.blurb{margin:.8rem 0;min-height:4.95em}
 #chart{display:block;width:100%;height:auto}
-.cap{color:var(--muted);font-size:.8rem;line-height:1.45;margin:.25rem 0 1rem;min-height:2.9em}
+#chart text{fill:var(--muted);font-size:10px}
+#star-line{fill:none;stroke:var(--strong);stroke-width:1.3}
+#bb-line{fill:none;stroke:#ffc46b;stroke-width:1.5;stroke-dasharray:5 4}
+#g-eye path{stroke-width:1.2;fill-opacity:.1}
+#cone0{stroke:#ff7b72;fill:#ff7b72}#cone1{stroke:#6fdc7c;fill:#6fdc7c}#cone2{stroke:#79a8ff;fill:#79a8ff}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.85rem;margin-bottom:.4rem}
+.legend label{display:flex;align-items:center;gap:.4rem;cursor:pointer}
+.legend input{width:.95rem;height:.95rem;margin:0}
+.k-star input{accent-color:#f2f4f7}.k-bb input{accent-color:#ffc46b}.k-eye input{accent-color:#6fdc7c}
+.switches{font-size:.95rem;margin-top:.8rem}
 .switches label{display:flex;align-items:center;gap:.5rem;padding:.2rem 0;cursor:pointer}
 .switches input{accent-color:var(--link);width:1rem;height:1rem;margin:0}
 
@@ -42,15 +51,17 @@ p{margin:0 0 1rem}
 .presets button{padding:.2rem 0;border:0;background:none;color:var(--link);font:inherit;cursor:pointer}
 .presets button:hover{text-decoration:underline;text-underline-offset:2px}
 
-article{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem}
-article h2{font-size:1.05rem;margin:2.25rem 0 .6rem;scroll-margin-top:1.5rem}
-article ul,article ol{margin:0 0 1rem;padding-left:1.25rem}article li{margin:.4rem 0}
+article{max-width:1240px;margin:0 auto;padding:2.5rem 2rem 3rem;font-size:1.05rem}
+article section{max-width:1000px;margin-bottom:2.25rem}
+article h2{font-size:1.25rem;line-height:1.35;margin:0 0 .6rem;scroll-margin-top:1.5rem}
+article ul,article ol{margin:0 0 1rem;padding-left:1.25rem}article li{margin:0 0 .5rem}
 
 @media(max-width:760px){
   .back{left:1.25rem}
+  article{padding:2rem 1.25rem 2rem;font-size:1rem}
   .toy{display:flex;flex-direction:column;height:auto;min-height:0;padding:3.5rem 1.25rem 1rem;gap:1rem}
   .stage{height:42vh;height:42svh;min-height:260px;order:1}.strip{order:2}.info{order:3;align-self:stretch;margin-top:.75rem}
-  .blurb,.cap{min-height:0}
+  .blurb{min-height:0}.legend label{padding:.45rem 0}
   .switches label{padding:.5rem 0}.presets button{padding:.5rem 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
