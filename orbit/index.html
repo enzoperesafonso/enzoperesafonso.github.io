@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital parameters · Enzo Peres Afonso</title>
+<meta name="description" content="Turn a planet’s orbit around in 3D and see what a, e, i, Ω, ω and ν really mean.">
+<link rel="canonical" href="https://enzoperesafonso.github.io/orbit/">
+<meta property="og:title" content="Orbital parameters">
+<meta property="og:description" content="Turn a planet’s orbit around in 3D and see what a, e, i, Ω, ω and ν really mean.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back" href="/tools.html">← Enzo Peres Afonso</a>
+
+<main>
+  <section class="toy" aria-label="Orbit explorer">
+    <div class="stage">
+      <canvas id="view" role="img" aria-label="A planet’s orbit around its star in 3D. Drag to turn it."></canvas>
+      <div class="views">
+        <button type="button" data-view="start">3D</button>
+        <button type="button" data-view="earth">From Earth</button>
+        <button type="button" id="play">Pause</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1>Orbital parameters</h1>
+      <div class="explain" aria-live="polite">
+        <p class="type"><span id="sym"></span> <span id="name"></span></p>
+        <p id="what"></p>
+        <p id="but" class="muted"></p>
+      </div>
+      <div class="sliders" id="sliders"></div>
+      <label class="switch"><input type="checkbox" id="all"> Show all the angles</label>
+    </div>
+  </section>
+
+  <article>
+    <p class="muted">Not every paper measures ω and Ω from the same node. Here, the ascending node is where the planet crosses the plane of the sky coming towards Earth, as in <a href="https://arxiv.org/abs/1001.2010">Winn’s guide to transits</a>. Others use the opposite node, which shifts both by 180° (<a href="https://arxiv.org/abs/2212.06966">Householder &amp; Weiss 2022</a>). The star and planet aren’t drawn to scale.</p>
+    <p><a href="/tools.html">More tools</a></p>
+  </article>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

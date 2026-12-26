@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A planet with two suns · Enzo Peres Afonso</title>
+<meta name="description" content="Move a planet around two stars and see why its transits come days early or late.">
+<link rel="canonical" href="https://enzoperesafonso.github.io/two-suns/">
+<meta property="og:title" content="A planet with two suns">
+<meta property="og:description" content="Move a planet around two stars and see why its transits come days early or late.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back" href="/tools.html">← Enzo Peres Afonso</a>
+
+<main>
+  <section class="toy" aria-label="Circumbinary planet explorer">
+    <div class="stage">
+      <canvas id="sky" role="img" aria-label="Two stars circling each other with a planet orbiting both, seen from above. Earth is towards the bottom."></canvas>
+      <button id="play" type="button">Pause</button>
+    </div>
+
+    <div class="info">
+      <h1>A planet with two suns</h1>
+      <p class="lead">Its transits never come on time. Move things around to see why.</p>
+      <p class="type"><span id="name"></span> <span class="muted" id="year"></span></p>
+      <p id="blurb" class="blurb"></p>
+      <div class="tabs" role="group" aria-label="What the chart shows">
+        <button type="button" id="tab-t" aria-pressed="true">Planet’s transits</button>
+        <button type="button" id="tab-e" aria-pressed="false">Stars’ eclipses</button>
+      </div>
+      <div class="legend">
+        <label class="k-a"><input type="checkbox" id="show-a" checked><span id="lab-a"></span></label>
+        <label class="k-b" id="wrap-b"><input type="checkbox" id="show-b" checked><span id="lab-b"></span></label>
+      </div>
+      <svg id="chart" viewBox="0 0 360 180" role="img" aria-label="How early or late each event is"></svg>
+      <p id="say" class="say"></p>
+      <label class="switch"><input type="checkbox" id="single"> Swap the two stars for one</label>
+    </div>
+
+    <div class="strip">
+      <canvas id="curve" role="img" aria-label="Brightness over time. Drag to move through time."></canvas>
+      <div class="sliders">
+        <label>Planet’s distance <output id="o-a"></output><input type="range" id="s-a" min="0" max="1000"></label>
+        <label>Planet’s mass <output id="o-p"></output><input type="range" id="s-p" min="0" max="1000"></label>
+        <label>Smaller star’s mass <output id="o-m"></output><input type="range" id="s-m" min="0" max="1000"></label>
+        <label>Stretch the stars’ orbit <output id="o-e"></output><input type="range" id="s-e" min="0" max="700"></label>
+      </div>
+      <div class="presets" id="presets"><span class="muted">Real systems:</span></div>
+    </div>
+  </section>
+
+  <article>
+    <section>
+      <h2>Why the transits are late</h2>
+      <p>A planet around one star crosses in front of it like clockwork. Around two stars, the target moves. By the time the planet comes round again, the star it is about to cross has swung to a different place, so the planet gets there early or late. Astronomers call these transit timing variations, or TTVs.</p>
+      <p>Around a single star, TTVs are usually minutes to hours and come from the tug of another planet. Around two stars they can be days. Tick “Swap the two stars for one” and they vanish.</p>
+    </section>
+
+    <section>
+      <h2>Reading the picture</h2>
+      <ul>
+        <li><strong>The orbit:</strong> you’re looking down from above, with Earth off the bottom of the screen. The faint beam below each star is our line of sight. A transit happens whenever the planet crosses one.</li>
+        <li><strong>The timeline:</strong> the light we’d measure, with deep dips when the stars eclipse each other and small coloured ones when the planet crosses. The open triangles mark when a transit would come if they were evenly spaced. Drag it to move through time.</li>
+        <li><strong>The chart:</strong> how early or late each event is compared with a perfectly regular timetable.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Things to try</h2>
+      <ul>
+        <li><strong>Move the planet closer.</strong> Go well inside the dashed red circle and the stars’ changing pull throws it out, or into a star. Just inside the circle, it can hang on for a while.</li>
+        <li><strong>Pick Kepler-34 and find orbit 21 on the chart.</strong> Star B gets three dots there. It swings back and forth behind the planet, giving three transits in one pass.</li>
+        <li><strong>Make the planet heavy and open “Stars’ eclipses”.</strong> Now the planet is the one doing the pulling.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Finding planets that never transit</h2>
+      <p>The planet’s gravity slowly turns the stars’ oval orbit, so the two kinds of eclipse drift apart. You can see that drift even if the planet never crosses a star. In 2026, <a href="https://arxiv.org/abs/2512.07934">Thornton and colleagues</a> used it to pick out 27 candidate planets around pairs of stars watched by TESS.</p>
+    </section>
+
+    <section>
+      <h2>Does it match the real thing?</h2>
+      <p>Yes, for the best-known case. <a href="https://arxiv.org/abs/1109.3432">Kepler-16 b</a> was the first planet seen crossing two suns, and the gaps first measured between its transits of the larger star were 230.3 and 221.5 days. Starting from the published orbits, this page gets 230.2 and 221.5.</p>
+    </section>
+
+    <section>
+      <h2>Why it matters to me</h2>
+      <p>I like exoplanets that break the rules. The usual planet searches, including the ones I tested in my Honours thesis, look for dips that repeat on a fixed timetable. A planet like this doesn’t keep to one, so it’s easy to miss.</p>
+    </section>
+
+    <section>
+      <h2>Small print</h2>
+      <p class="muted">This is a real three-body gravity simulation that runs in your browser. It’s flat, so every orbit lines up with Earth and the planet transits every time; real orbits are slightly tilted. It covers 30 planet orbits, includes the time light takes to cross the system, and leaves out tides and general relativity. The stars and planet are drawn much bigger than they should be, and the depths of the dips are not to scale.</p>
+      <p class="muted">The three real systems start from Table 1 of <a href="https://arxiv.org/abs/1204.3955">Welsh et al. (2012)</a>, which includes the Kepler-16 values from <a href="https://arxiv.org/abs/1109.3432">Doyle et al. (2011)</a>. The red circle is the stability limit of <a href="https://doi.org/10.1086/300695">Holman &amp; Wiegert (1999)</a>, which is a guide rather than a hard edge. Star colours are the nearest match from <a href="/star-colours/">What colour are the stars?</a></p>
+      <p><a href="/tools.html">More tools</a></p>
+    </section>
+  </article>
+</main>
+<script src="sim.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

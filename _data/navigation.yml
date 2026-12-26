@@ -5,6 +5,9 @@
 - id: projects
   title: Projects
   url: /projects.html
+- id: tools
+  title: Tools
+  url: /tools.html
 - id: publications
   title: Publications
   url: /publications.html

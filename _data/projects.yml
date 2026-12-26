@@ -151,9 +151,22 @@ items:
       - label: Source
         url: https://github.com/enzoperesafonso/charm-fits-viewer
 
+  # Items with "category: tools" are listed on the Tools page (tools.html), not on the Projects page.
+  - id: orbit
+    title: Orbital parameters
+    category: tools
+    years: 2026
+    page: /orbit/
+    summary: >-
+      Six numbers describe any orbit: *a*, *e*, *i*, Ω, ω and ν. Move each one
+      and see what it does to a planet's orbit in 3D.
+    links:
+      - label: Try it
+        url: /orbit/
+
   - id: star-colours
     title: What colour are the stars?
-    category: fun
+    category: tools
     years: 2026
     page: /star-colours/
     featured: true
@@ -208,7 +221,7 @@ items:
 
   - id: overhead
     title: "Overhead: print the sky from any moment"
-    category: fun
+    category: tools
     years: 2026
     short: print-ready star maps, planispheres and sky charts
     summary: >-

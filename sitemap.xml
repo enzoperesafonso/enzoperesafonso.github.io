@@ -17,4 +17,7 @@ layout: null
   <url>
     <loc>{{ '/star-colours/' | absolute_url }}</loc>
   </url>
+  <url>
+    <loc>{{ '/orbit/' | absolute_url }}</loc>
+  </url>
 </urlset>

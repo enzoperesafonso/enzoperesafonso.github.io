@@ -1,0 +1,20 @@
+---
+layout: default
+title: Tools
+nav: tools
+description: Free astronomy tools and toys that run in your browser, by Enzo Peres Afonso. Planet orbits in 3D, the colours of stars and printable star maps.
+---
+{%- assign tools = site.data.projects.items | where: "category", "tools" -%}
+
+<h1>Tools</h1>
+
+<p>Things I made for you to play with. They're free and run in your browser, with nothing to install.</p>
+
+{%- for p in tools %}
+{%- assign link = p.links[0].url %}
+<div class="entry" id="{{ p.id }}">
+  <p class="entry-title"><strong><a href="{{ link | relative_url }}">{{ p.title }}</a></strong></p>
+  {{ p.summary | markdownify }}
+  <p class="entry-meta">{% include links.html links=p.links %}</p>
+</div>
+{%- endfor %}
